@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Part 1: Background</title>
+<meta name="description" content="Part 1 of the ENGIN 222 project: background and significance of measuring fibroblast activation after a heart attack.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="part1.html" aria-current="page">Part 1</a>
+    <a href="part2.html">Part 2</a>
+    <a href="part3.html">Part 3</a>
+    <a class="key" href="part4.html">Part 4</a>
+    <a class="key" href="model.html">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero">
+    <ol class="part-track" aria-label="The four parts of the project">
+      <li><a href="part1.html" aria-current="step"><b>1</b>Background</a></li>
+      <li><a href="part2.html"><b>2</b>Design</a></li>
+      <li><a href="part3.html"><b>3</b>Application</a></li>
+      <li><a href="part4.html"><b>4</b>Limitations and pitch</a></li>
+    </ol>
+    <h1>Background and significance</h1>
+    <p class="lead">Why a new measurement is needed: the disease, the biology, the imaging target and the gap in
+    today's methods.</p>
+  </section>
+
+  <h2>What the assignment asked</h2>
+  <div class="card asked prose">
+    <p>Write a short background and significance section for the imaging method I am designing:</p>
+    <ul>
+      <li><strong>Background:</strong> explain the disease and its biology for a reader who knows nothing about it, name
+        the exact biological process the imaging targets, and show why existing methods are not good enough.</li>
+      <li><strong>Significance:</strong> describe the public-health burden, review ongoing clinical trials and whether
+        they measure treatment effect directly or through a surrogate, discuss the sensitivity and specificity needed
+        (including what it would take to reach accuracy near 99 %), and the technical limits of current methods.</li>
+      <li>At least five high-quality primary references per section.</li>
+    </ul>
+  </div>
+
+  <h2>What I proposed, in plain language</h2>
+  <div class="prose">
+    <p><strong>The disease.</strong> Ischaemic heart disease is the leading cause of death worldwide, and about 805,000
+      people in the United States have a heart attack each year. Most now survive it. The long-term danger is that the
+      left ventricle remodels (the wall thins and the chamber widens) and the patient develops heart failure. In 2,632
+      patients from ten trials, each 5 % increase in infarct size raised one-year mortality and heart-failure admission
+      by about 20 %.</p>
+    <p><strong>The biology.</strong> The scar is built by cardiac fibroblasts. In mice they multiply 3.5-fold by day 2
+      to 4, turn into matrix-producing myofibroblasts by day 3 to 7, and later settle into a state that maintains the
+      scar. Activated fibroblasts carry fibroblast activation protein (FAP). In rats FAP peaks about 7 days after the
+      heart attack in the zone around the infarct, and FAP-positive fibroblasts are essentially absent in healthy
+      hearts. This activation is needed for repair, so the goal is to measure it, not simply to switch it off.</p>
+    <p><strong>The imaging target.</strong> FAP on activated fibroblasts: the active process, not its end product (the
+      scar).</p>
+    <p><strong>The gap.</strong> Cardiac MR shows the scar (late gadolinium enhancement) and expanded matrix
+      (extracellular volume, ECV), but both describe collagen that is already there. A biopsy is invasive and samples a
+      few cubic millimetres, and most blood markers of fibrosis have not been shown to track fibrous tissue in the heart.
+      The drug trials in the table below
+      read downstream results at six weeks to six months. What is missing is a non-invasive, quantitative and
+      repeatable measure of fibroblast activation in the weeks when anti-fibrotic drugs act.</p>
+    <p><strong>How good must it be?</strong> Healthy volunteers showed no uptake (0 of 19) and acute infarcts a
+      target-to-background ratio near 4 against 1.0 in remote heart muscle. Accuracy near 99 % has no supporting data,
+      so I treat it as an aspiration, not a claim. The realistic requirement is repeatability: a real change must be
+      larger than the scan-to-scan noise. The only FAPI-46 test-retest study, in tumours, gives 21 % for the peak ratio;
+      the value in the heart is unknown and is a first deliverable of the project.</p>
+    <p><strong>The proposal.</strong> A standardized quantitative [<sup>68</sup>Ga]Ga-FAPI-46 PET protocol with a fixed
+      blood-pool reference and threshold, validated against tissue in rats and cardiac MR in patients, with cardiac
+      repeatability measured. The result would be a candidate pharmacodynamic biomarker, not a proven readout of drug
+      effect or benefit.</p>
+  </div>
+
+  <h3>Key table: what today's trials measure</h3>
+  <p class="caption">Table 1 of the original version. Trials relevant to the target and the endpoints they measure.
+    Registry data accessed 17 September 2026. Reference numbers refer to the PDF.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Trial (registry)</th><th scope="col">Population and intervention</th>
+        <th scope="col">Primary endpoint</th><th scope="col">Endpoint type</th><th scope="col">Status (17 Sep 2026)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DAPA-ROTE-AMI [15]</th><td>450 post-MI, LVEF &lt;= 45 %; dapagliflozin vs placebo</td>
+          <td>Change in LVEF and LA volume (echo) at 6 mo</td><td>Surrogate (function, structure)</td><td>Recruiting</td></tr>
+        <tr><th scope="row">DAPA-STEMI [16]</th><td>54 first STEMI, LVEF &lt;= 50 %; dapagliflozin vs placebo</td>
+          <td>Change in remote ECV (CMR) at 6 mo</td><td>Surrogate (matrix)</td><td>Active, not recruiting</td></tr>
+        <tr><th scope="row">VCU-ART4 [17]</th><td>84 STEMI; anakinra vs placebo for 14 d</td>
+          <td>Peak VO2 at 6 weeks</td><td>Surrogate (function)</td><td>Active, not recruiting</td></tr>
+        <tr><th scope="row">FINE-FOCUS [19]</th><td>104 HF with LVEF &gt;= 40 %, ECV &gt;= 27 %; finerenone vs placebo (not post-MI)</td>
+          <td>Change in ECV (CMR) at 6 mo; 18F-FAPI PET sub-study</td><td>Surrogate (matrix)</td><td>Not yet recruiting</td></tr>
+        <tr><th scope="row">HCM henagliflozin [23]</th><td>150 non-obstructive HCM, FAPI-positive; SGLT2 inhibitor vs placebo</td>
+          <td>Change in myocardial FAPI TBR at 6 mo</td><td>Molecular imaging endpoint</td><td>Not yet recruiting</td></tr>
+        <tr><th scope="row">Early FAPI PET/MR after AMI [21]</th><td>25 AMI; 68Ga-FAPI-04 PET/MR at 10 +/- 2 d (observational)</td>
+          <td>LV remodeling by CMR at 6 mo vs FAPI uptake</td><td>Imaging biomarker study</td><td>Recruiting</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">The revised version updates this table (registries accessed 14 Nov 2026) and corrects the trial names.</p>
+
+  <h2>What is new in the revised version</h2>
+  <div class="card prose">
+    <p>The background is reorganised into four labelled parts: the disease, the biology, the imaging target and the
+      diagnostic gap, with a new timeline figure. Web pages and off-topic studies were removed from the references,
+      and three primary post-infarction studies were added. Trial names were corrected.</p>
+  </div>
+
+  <figure>
+    <div class="figure-frame"><img src="assets/img/part1-revised-timeline.png" width="1140" height="435" loading="lazy"
+      alt="Timeline after a heart attack: the human FAPI-46 PET signal over the weeks, the fibroblast states in mice, and when trial endpoints are read."></div>
+    <figcaption>New Figure 1 of the revised version. Human FAPI-46 signal after MI, mouse fibroblast states and when
+      trial endpoints are read. Detection floor: my noise model (see the <a href="model.html">model page</a>).</figcaption>
+  </figure>
+
+  <h2>The documents</h2>
+  <div class="docs">
+    <article class="doc original">
+      <span class="tag">Original version</span>
+      <h3>Part 1: Background and Significance</h3>
+      <p class="muted small">September 17, 2026, 4 pages</p>
+      <p>The first version of Part 1.</p>
+      <a class="btn" href="docs/Part1_Background_and_Significance_original.pdf">Open PDF</a>
+    </article>
+    <article class="doc">
+      <span class="tag">Revised version</span>
+      <h3>Part 1: Background and Significance</h3>
+      <p class="muted small">Revised November 14, 2026, 4 pages</p>
+      <p>The current version of Part 1.</p>
+      <a class="btn" href="docs/Part1_Background_and_Significance_revised.pdf">Open PDF</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+</body>
+</html>

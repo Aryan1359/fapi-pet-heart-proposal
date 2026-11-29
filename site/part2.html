@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Part 2: Design</title>
+<meta name="description" content="Part 2 of the ENGIN 222 project: the FAPI-46 PET probe, scan protocol, analysis and expected performance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="part1.html">Part 1</a>
+    <a href="part2.html" aria-current="page">Part 2</a>
+    <a href="part3.html">Part 3</a>
+    <a class="key" href="part4.html">Part 4</a>
+    <a class="key" href="model.html">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero">
+    <ol class="part-track" aria-label="The four parts of the project">
+      <li><a href="part1.html"><b>1</b>Background</a></li>
+      <li><a href="part2.html" aria-current="step"><b>2</b>Design</a></li>
+      <li><a href="part3.html"><b>3</b>Application</a></li>
+      <li><a href="part4.html"><b>4</b>Limitations and pitch</a></li>
+    </ol>
+    <h1>Design</h1>
+    <p class="lead">The probe, how the scans are taken, how the images are analysed, and how well the method is expected
+    to perform.</p>
+  </section>
+
+  <h2>What the assignment asked</h2>
+  <div class="card asked prose">
+    <p>Describe the technical design of the imaging method, in detail:</p>
+    <ul>
+      <li><strong>Probe design:</strong> what the probe is, its parts, and what makes it target-specific.</li>
+      <li><strong>Data acquisition:</strong> which imaging technology, how the data are acquired, and why that suits the probe.</li>
+      <li><strong>Analysis:</strong> how the images are analysed, with the quantitative and statistical methods.</li>
+      <li><strong>Performance:</strong> informed estimates of sensitivity, specificity and accuracy, based on similar published methods.</li>
+      <li>At least five relevant, high-quality references; about two pages.</li>
+    </ul>
+  </div>
+
+  <h2>What I proposed, in plain language</h2>
+  <p class="small muted">Based on the revised version, which is the current proposal.</p>
+  <div class="prose">
+    <p><strong>The probe.</strong> FAPI-46 is a small quinoline-based molecule with a DOTA chelator that holds
+      gallium-68 (<sup>68</sup>Ga). Gallium-68 comes from a generator and has a 68-minute half-life. The molecule binds
+      the active site of FAP on activated fibroblasts; its parent compound FAPI-04 binds human FAP with an IC50 of
+      6.5 nM. FAP is heavily expressed in the infarct and border zone but virtually absent from healthy heart muscle.
+      In patients, the maximum target-to-background ratio (TBRmax) in the infarct is about 4.0 in the first one to two
+      weeks, against 1.0 in remote tissue. The tracer is specific for FAP, but not for the cause of the activation.</p>
+    <p><strong>The dose.</strong> 150 MBq with a fixed 20 nmol of ligand gives about 1.2 mSv from the tracer and around
+      3 mSv per visit with a low-dose CT. Because mouse studies showed that a larger molar dose lowered tumour uptake,
+      the mass effect is tested in the rat study.</p>
+    <p><strong>The scans.</strong> PET suits this target because FAP is a low-abundance protein and the tracer reaches
+      only nanomolar concentrations. Patients are scanned on a digital time-of-flight PET/CT at day 5 to 10 after the
+      heart attack (peak activation) and again at week 6 to 8: 60 minutes after injection, 20 minutes of list-mode data
+      over the heart with ECG and breathing recorded, then a low-dose CT. The first ten patients are scanned from the
+      moment of injection to test kinetic models. Two images are made from the same data: a non-gated image for the
+      numbers and a motion-corrected end-diastolic image for wall thickness. The effective resolution is about 6 mm.</p>
+    <p><strong>Why cardiac MR is needed in addition to CT.</strong> The CT that comes with the PET scan is low-dose and
+      without contrast. It corrects the PET for attenuation and locates the heart, but it cannot outline the heart wall,
+      show which part is infarcted, or give the remodeling outcome. Cardiac MR gives all three. It is done on the same
+      day as the PET scan where possible, and always within the same week; the remaining misalignment is measured and
+      reported. A hybrid PET/MR scanner is preferred where available, because it needs no registration between sessions.</p>
+    <p><strong>The analysis.</strong> The heart wall is outlined on cardiac MR, copied onto the PET image and split into
+      infarct, peri-infarct and remote zones. The blood-pool reference is fixed: a 1 cm³ sphere in the left atrium, at
+      least 1 cm from its walls. The <strong>primary endpoint, TBRpeak</strong>, is the mean uptake of the hottest
+      1 cm³ inside the wall divided by that blood value. The <strong>secondary endpoint, FPV</strong>, is the volume of
+      wall above TBR 1.5, counting only clusters of at least 1 mL. This threshold is my own rule (it leaves about 7.9 %
+      of remote voxels above it before the cluster rule), so its false-positive rate is measured.</p>
+    <p><strong>Why a rat study is still needed.</strong> Published animal work already shows that the tracer binds its
+      target in the infarct and can be blocked, so that work is not repeated. The rat study is limited to three open
+      questions that patients cannot answer: which PET threshold best matches the FAP-positive area in tissue from the
+      same heart, how much the numbers change between two scans of the same animal, and whether the injected ligand
+      mass changes the uptake.</p>
+    <p><strong>Expected performance.</strong> For early activation in known infarcts, sensitivity approaches 100 % in
+      published cohorts, with a 95 % lower bound of about 91 %; none of 19 healthy volunteers were positive, which gives a
+      lower bound of 82 % for specificity. Repeatability matters most: the only FAPI-46 value (20.8 % for TBRpeak) comes
+      from tumours, so I set 25 % as the minimum acceptable repeatability coefficient and 20 % as the target.</p>
+  </div>
+
+  <figure>
+    <div class="figure-frame"><img src="assets/img/part2-design-schematic.png" width="1096" height="668" loading="lazy"
+      alt="Schematic of the proposed design: probe, target, acquisition, analysis, endpoints and reference standards."></div>
+    <figcaption>Figure 1. The proposed design: probe, target, acquisition, analysis, endpoints and reference standards
+      (schematic, not data).</figcaption>
+  </figure>
+
+  <h3>Key table: expected performance</h3>
+  <p class="caption">Table 1. Expected performance parameters (revised version; the original version has the same
+    values with different reference numbers). Reference numbers refer to the PDF.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Published Value (Source)</th><th scope="col">Model Estimate</th><th scope="col">Design Target</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Detection of early activation</th><td>40/40 patients, 78/78 scans [7]; 11/11 [18]; lower 95% bound 91%</td>
+          <td>CNR 4.5 per voxel, 8.3 per 5 mL region (week 1)</td><td>Positive scan in at least 95% at day 5-10</td></tr>
+        <tr><th scope="row">Healthy myocardium negative</th><td>0/19 volunteers positive [7]; lower 95% bound 82%</td>
+          <td>~8% of remote voxels above TBR 1.5 before clustering</td><td>False-positive FPV measured in remote zones, controls, and phantom</td></tr>
+        <tr><th scope="row">Prediction of remodeling</th><td>AUC 0.94 (n=26) [17]; AUC 0.70 to 0.84 added to clinical model (n=50) [26]</td>
+          <td>Not modeled</td><td>Exploratory in year 1; validation cohort later</td></tr>
+        <tr><th scope="row">Repeatability coefficient</th><td>TBRpeak 20.8%, lesion volume 38.6% (tumors) [13]</td>
+          <td>SD of % change: 11% (TBRpeak), 20% (FPV)</td><td>TBRpeak RC 25% or less (minimum), 20% target</td></tr>
+        <tr><th scope="row">Smallest detectable group effect</th><td>FDG: change &gt; 25-30% taken as real [27]</td>
+          <td>25% effect: ~9 (TBRpeak) or 16 (FPV) patients/group, 80% power</td><td>Final power analysis after cardiac RC is established</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">The model estimates come from my script; you can explore them on the <a href="model.html">model page</a>.</p>
+
+  <h2>What is new in the revised version</h2>
+  <div class="card prose">
+    <p>Two passages were added: why cardiac MR is needed in addition to CT, and why a rat study is still needed.</p>
+    <p>(1) "Why cardiac MR is needed in addition to CT": the CT that comes with the PET scan is low-dose and without
+      contrast, so it cannot outline the heart wall, show the infarcted part, or give the remodeling outcome. Cardiac
+      MR gives all three. It is done on the same day where possible, the alignment error is measured, and a hybrid
+      PET/MR scanner is preferred where available.</p>
+    <p>(2) "Why a rat study is still needed": published animal work already shows that the tracer binds its target
+      and can be blocked, so that work is not repeated. The rat study is limited to three open questions:
+      calibrating the threshold against tissue from the same heart, test-retest repeatability, and the effect of the
+      injected tracer mass.</p>
+    <p>The rest of the design is unchanged.</p>
+  </div>
+
+  <h2>The documents</h2>
+  <div class="docs">
+    <article class="doc original">
+      <span class="tag">Original version</span>
+      <h3>Part 2: Design</h3>
+      <p class="muted small">October 4, 2026, 5 pages</p>
+      <p>The first version of Part 2.</p>
+      <a class="btn" href="docs/Part2_Design_original.pdf">Open PDF</a>
+    </article>
+    <article class="doc">
+      <span class="tag">Revised version</span>
+      <h3>Part 2: Design</h3>
+      <p class="muted small">Revised November 28, 2026, 5 pages</p>
+      <p>The current version of Part 2.</p>
+      <a class="btn" href="docs/Part2_Design_revised.pdf">Open PDF</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+</body>
+</html>

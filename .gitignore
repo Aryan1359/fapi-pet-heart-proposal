@@ -1,0 +1,45 @@
+# Only the public site is tracked. Everything else in this folder stays local.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/site/
+
+# Private files (also covered by the rule above; listed so they are never added by mistake)
+BRIDGE.md
+tests/
+*.notes.md
+notes/
+scratch/
+.playwright-mcp/
+
+# Files the model script writes if someone runs it inside site/docs
+site/docs/model_results.json
+site/docs/model_results.md
+site/docs/calculation_inputs_and_sources.md
+
+# Never publish these
+*.docx
+*.pptx
+*.zip
+~$*
+prompt*.md
+*Grader_Review*
+UPLOAD_THIS*
+for_recording_only_do_not_upload/
+Independent_*/
+*.mp4
+*.mov
+*.webm
+
+# Tooling and OS clutter
+__pycache__/
+*.pyc
+node_modules/
+.vscode/
+.claude/
+.env
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

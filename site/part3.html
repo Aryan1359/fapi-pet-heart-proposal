@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Part 3: Application</title>
+<meta name="description" content="Part 3 of the ENGIN 222 project: how the FAPI-46 PET design fills the gaps, its impact and how it could expand.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="part1.html">Part 1</a>
+    <a href="part2.html">Part 2</a>
+    <a href="part3.html" aria-current="page">Part 3</a>
+    <a class="key" href="part4.html">Part 4</a>
+    <a class="key" href="model.html">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero">
+    <ol class="part-track" aria-label="The four parts of the project">
+      <li><a href="part1.html"><b>1</b>Background</a></li>
+      <li><a href="part2.html"><b>2</b>Design</a></li>
+      <li><a href="part3.html" aria-current="step"><b>3</b>Application</a></li>
+      <li><a href="part4.html"><b>4</b>Limitations and pitch</a></li>
+    </ol>
+    <h1>Application</h1>
+    <p class="lead">How the design fills the gaps, what it could change for research and patients, where it could go next,
+    and the one-year plan.</p>
+  </section>
+
+  <h2>What the assignment asked</h2>
+  <div class="card asked prose">
+    <p>Explain the real-world application of the design:</p>
+    <ul>
+      <li>How the design addresses the limitations from Part 2, and in detail how its measurements fill the gaps in existing diagnostics.</li>
+      <li>How it would improve patient selection, individualized dosing, care decisions and quantitative follow-up.</li>
+      <li>How the idea could expand to other drugs, diseases or processes, and the next steps for development.</li>
+      <li>At least five references; about one and a half pages.</li>
+    </ul>
+  </div>
+
+  <h2>What I proposed, in plain language</h2>
+  <p class="small muted">Based on the revised version, which is the current proposal.</p>
+  <div class="prose">
+    <h3>The four gaps from Part 1, and the answer to each</h3>
+    <p><strong>1. Trials read the result, not the process.</strong> Post-MI drug trials measure remodeling months after
+      treatment, for example ejection fraction and atrial volume at six months in 450 patients. My design scans at day 5
+      to 10 and week 6 to 8 and reports the change in TBRpeak against a placebo group. In practice this is an imaging
+      sub-study: a small subset of patients in each arm has the two scans, and the sponsor learns within about eight
+      weeks whether fibroblast activation moved. The scan does not replace the six-month outcome; it tells earlier
+      whether the drug touched its target process.</p>
+    <p><strong>2. Cardiac MR sees matrix, not cells.</strong> In 40 patients the FAPI-positive area covered 27.8 % of the
+      heart muscle against 15.2 % for the scar seen on MR. The analysis reads three zones separately, and the
+      peri-infarct zone is the one to watch: a drug that lowers its TBRpeak while the infarct heals normally would be the
+      wanted pattern.</p>
+    <p><strong>3. Biopsy and blood tests cannot map the heart.</strong> The PET scan covers the whole left ventricle
+      without a catheter and can be repeated, at about 3 mSv per visit. The two visits fit into normal follow-up: an
+      injection, one hour of waiting and a 20-minute scan.</p>
+    <p><strong>4. No early sign of who will remodel.</strong> Early FAPI volume predicted remodeling in 26 patients
+      (area under the curve 0.94, with a cutoff chosen in the same data), and in 50 patients it raised two-year event
+      discrimination from 0.70 to 0.84. The two studies defined the volume differently. My FPV has one fixed rule, so a
+      cutoff found at one centre can be tested at another. The first use would be trial enrichment, and it stays
+      exploratory until a cutoff holds in a new cohort.</p>
+    <p>A table in the PDF then covers the technical limits from Part 2: the threshold rule, motion and the thin wall,
+      unknown cardiac repeatability, FAP not being specific to the cause, and the untested mass effect and kinetic model.</p>
+
+    <h3>Impact on research and patient care</h3>
+    <p>A change in uptake raises a hypothesis; it does not prove that a drug reached the fibroblasts or helped the
+      patient. A trial needs a placebo arm imaged at the same times, because infarct TBRmax falls by itself from 4.0 at
+      week 1 to 3.1 at week 4. With the planning model, a 25 % difference in TBRpeak change between arms needs about 9
+      patients per group (16 for FPV); these are planning numbers, not enrollment targets. Patient selection stays
+      exploratory in year 1, dose finding is a group-level use, and a treatment decision for one patient would first
+      need a cardiac repeatability estimate and proof that the imaging change predicts benefit.</p>
+
+    <h3>Expansion and next steps</h3>
+    <p>The scan protocol, the two endpoints and the repeatability limit stay the same in other diseases; what must be
+      re-checked is the calibration (see the table below). A shared endpoint would also let different drug classes
+      (SGLT2 inhibitors, interleukin-1 blockade, a mineralocorticoid antagonist, pirfenidone) be compared on the same
+      scale. Fluorine-18 lasts about 110 minutes and can be shipped, so an <sup>18</sup>F-labeled FAPI tracer suits
+      multi-centre trials. Order of expansion: a controlled post-MI study in year 2, a second centre with the
+      <sup>18</sup>F tracer in years 2 to 3, then hypertrophic cardiomyopathy and heart failure with preserved ejection
+      fraction.</p>
+    <p><strong>The one-year plan.</strong> Months 1 to 5: a rat study limited to what published work has not shown
+      (threshold calibration against FAP staining, test-retest repeatability, mass effect). Months 3 to 8: the analysis
+      pipeline and repeatability from repeated rat scans and phantoms. Months 7 to 12: a feasibility cohort of 10 to 12
+      post-MI patients, with test-retest pairs in five of them, only where an existing FAPI-46 research approval can be
+      joined. Go/no-go 1 (month 4): infarct-to-remote ratio of at least 3 at day 7, at least 70 % signal loss with
+      blocking, and r of at least 0.7 between PET and FAP-positive area. Go/no-go 2 (month 8): repeatability
+      coefficient of 25 % or less for TBRpeak in rats and phantoms.</p>
+  </div>
+
+  <h3>Key table: expansion to other diseases and therapies</h3>
+  <p class="caption">Table 2 of the revised version. Expansion to other diseases and therapies: evidence, added value
+    and what needs re-validation. Reference numbers refer to the PDF.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Setting</th><th scope="col">Evidence today</th><th scope="col">What the method adds</th><th scope="col">What must be checked again</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hypertrophic cardiomyopathy</th><td>A registered randomized trial uses the 6-month change in myocardial FAPI ratio as primary endpoint [22]</td>
+          <td>A fixed ratio definition and a repeatability limit, so a 6-month change can be told from noise</td>
+          <td>No healthy remote zone in a diffuse disease: blood pool is the only reference</td></tr>
+        <tr><th scope="row">Dilated and other non-ischaemic cardiomyopathy</th><td>18F-FAPI-42 uptake matched FAP staining and collagen in four explanted hearts [23]; uptake in ischaemic and non-ischaemic heart failure [16]</td>
+          <td>FPV as a measure of how much muscle is actively fibrosing, next to ECV</td>
+          <td>Diffuse, weaker uptake sits nearer the noise floor: region averages, possibly longer scans</td></tr>
+        <tr><th scope="row">Heart failure with preserved ejection fraction</th><td>Pirfenidone lowered ECV by 1.21 points over 52 weeks [24]; FINE-FOCUS reads ECV at 6 months with an 18F-FAPI PET sub-study [25]</td>
+          <td>A readout of fibroblast activity within weeks, before ECV changes</td>
+          <td>Thresholds and uptake time for the 18F tracer</td></tr>
+        <tr><th scope="row">Systemic sclerosis with heart involvement</th><td>Myocardial FAPI-04 uptake reported [26]</td>
+          <td>A follow-up number during anti-fibrotic or immune therapy</td>
+          <td>Separation of fibroblast activation from inflammation</td></tr>
+        <tr><th scope="row">FAP-directed cell therapies</th><td>Phase 1 study registered in MI with cardiogenic shock [20]; engineered T cells reduced fibrosis in hypertensive mice [27,28]</td>
+          <td>Imaging of the target cells themselves before and after treatment</td>
+          <td>Whether a fall in signal means cells were removed or binding sites were only blocked</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What is new in the revised version</h2>
+  <div class="card prose">
+    <p>Section 1 now answers each of the four gaps named in Part 1 (trials read the result and not the process;
+      cardiac MR sees matrix and not cells; biopsy and blood tests cannot map the heart; no early sign of who will
+      remodel), each with a real-world use, followed by a table of the technical limits from Part 2.</p>
+    <p>Section 3 on future expansion is now detailed: a table of five settings (hypertrophic cardiomyopathy, dilated
+      cardiomyopathy, heart failure with preserved ejection fraction, systemic sclerosis, FAP-directed cell
+      therapies) with the evidence, what the method adds and what must be re-validated, plus other drugs, other
+      tracers and an order of expansion.</p>
+    <p>Section 2 (impact) is unchanged.</p>
+  </div>
+
+  <h2>The documents</h2>
+  <div class="docs">
+    <article class="doc original">
+      <span class="tag">Original version</span>
+      <h3>Part 3: Application</h3>
+      <p class="muted small">November 14, 2026, 3 pages</p>
+      <p>The first version of Part 3.</p>
+      <a class="btn" href="docs/Part3_Application_original.pdf">Open PDF</a>
+    </article>
+    <article class="doc">
+      <span class="tag">Revised version</span>
+      <h3>Part 3: Application</h3>
+      <p class="muted small">Revised November 28, 2026, 5 pages</p>
+      <p>The current version of Part 3.</p>
+      <a class="btn" href="docs/Part3_Application_revised.pdf">Open PDF</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+</body>
+</html>

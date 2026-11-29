@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Part 4: Limitations and Report</title>
+<meta name="description" content="Part 4 of the ENGIN 222 project: limitations, the contrast-to-noise estimate, the integrated final report and the pitch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="part1.html">Part 1</a>
+    <a href="part2.html">Part 2</a>
+    <a href="part3.html">Part 3</a>
+    <a class="key" href="part4.html" aria-current="page">Part 4</a>
+    <a class="key" href="model.html">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero">
+    <ol class="part-track" aria-label="The four parts of the project">
+      <li><a href="part1.html"><b>1</b>Background</a></li>
+      <li><a href="part2.html"><b>2</b>Design</a></li>
+      <li><a href="part3.html"><b>3</b>Application</a></li>
+      <li><a href="part4.html" aria-current="step"><b>4</b>Limitations and pitch</a></li>
+    </ol>
+    <h1>Limitations, final report and pitch</h1>
+    <p class="lead">What could stop the method from working, a rough contrast-to-noise estimate, and the report that
+    brings all four parts together.</p>
+  </section>
+
+  <h2>What the assignment asked</h2>
+  <div class="card asked prose">
+    <ul>
+      <li><strong>Limitations (half a page):</strong> sensitivity, specificity and detection thresholds, for example how
+        many target molecules are needed to be seen; the sources of noise that lower contrast; a rough SNR or CNR
+        estimate compared with existing standards; and how the findings refine the design.</li>
+      <li><strong>Final report (about five pages):</strong> the need, the state of the art, a critical analysis of gaps,
+        and a design and analysis proposal that is realistic for about one year of graduate work.</li>
+      <li><strong>Pitch:</strong> a five-minute video with a slide deck, summarizing the design, its significance and how
+        it addresses the gaps.</li>
+    </ul>
+  </div>
+
+  <h2>What I proposed, in plain language</h2>
+  <div class="prose">
+    <h3>Limitations</h3>
+    <ul>
+      <li><strong>Sensitivity.</strong> The method sees dense groups of activated fibroblasts: infarct and border-zone
+        TBRmax is 3 to 4 in the first two weeks, against 1.0 in remote heart muscle, 1.2 in control volunteers and 1.7 in
+        chronic infarcts. Milder activation is close to background. The number of FAP copies on an activated cardiac
+        fibroblast has not been measured.</li>
+      <li><strong>Specificity.</strong> Binding to FAP is specific, but FAP is not specific to infarct healing: FAPI uptake
+        is also seen in surgical scars, inflammation, atherosclerosis and non-ischaemic cardiomyopathy. So the method is
+        limited to a defined post-MI group and read zone by zone.</li>
+      <li><strong>Noise and contrast loss.</strong> Blood-pool activity spills into the wall; the heart surface can move
+        more than 20 mm; a 5 to 10 mm wall imaged at about 6 mm resolution loses signal (recovery 0.68 at 5 mm and 0.95
+        at 10 mm). The <sup>68</sup>Ga positron range, scatter, CT misalignment and gating add noise.</li>
+      <li><strong>Practical limits.</strong> The tracer must be scanned within about two hours of labeling, generator
+        output is limited, each visit gives about 3 mSv, and the evidence comes from small single-centre studies.</li>
+    </ul>
+
+    <h3>Is the signal measurable? A contrast-to-noise estimate</h3>
+    <p>TBR says how large the contrast is. CNR divides that contrast by the image noise and says whether it can be told
+      apart from noise. I estimated CNR against remote heart muscle per voxel and for the difference of two 5 mL regions,
+      with 150 MBq, a 20-minute scan at 60 minutes, a blood SUV of 1.4, published TBRmax values and voxel noise borrowed
+      from a cardiac FDG PET study and scaled to this protocol (CV 35 % non-gated).</p>
+    <ul>
+      <li>Week-1 infarct: CNR 4.5 per voxel and 8.3 per region. Border zone: 3.2 and 6.3. Week 12: 2.1 and 4.5. Chronic
+        infarct: 0.3 and 0.7.</li>
+      <li>Against Rose's limit of about 5: early infarct and border-zone activation are detectable, week-12 uptake needs
+        regional averaging, and chronic uptake is at the noise floor.</li>
+      <li>If the borrowed noise were twice as high, the week-1 region CNR would still be 4.1.</li>
+      <li>The FPV threshold lies only 1.4 voxel SDs above remote muscle, so about 8 % of remote voxels would pass it by
+        chance. That is why the false-positive volume must be measured.</li>
+      <li>The smallest detectable region contrast (1.2 SUV) corresponds to about 4 × 10<sup>11</sup> to
+        4 × 10<sup>12</sup> FAP sites per mL at occupancies of 0.5 to 0.05: an order-of-magnitude scenario only.</li>
+      <li>No CNR value implies a diagnostic accuracy, and no current data support 99 %.</li>
+    </ul>
+    <p><strong>How the results changed the design.</strong> The non-gated image is the primary dataset, TBRpeak is the
+      primary endpoint, endpoints are defined per zone, the FPV threshold has a cluster rule and a measured false-positive
+      volume, and remote or chronic activation is exploratory. Try the estimate yourself on the
+      <a href="model.html">interactive model</a> page.</p>
+
+    <h3>The final report</h3>
+    <p>The report joins Parts 1 to 3 into one proposal: within one year, build and validate a quantitative
+      [<sup>68</sup>Ga]Ga-FAPI-46 PET protocol with TBRpeak as the primary endpoint and FPV as the key secondary
+      endpoint, both measured at day 5 to 10 and week 6 to 8 after MI. The four goals are to show in rats that the signal
+      is FAP-specific and follows FAP-positive fibroblast density, to measure repeatability, to fix and calibrate one
+      threshold and a partial-volume correction, and to test feasibility in 10 to 12 post-MI patients where an existing
+      research approval allows. It now also states that cardiac MR is done on the same day where possible (a hybrid
+      PET/MR scanner is preferred where available) and that the rat study is limited to what published animal work did
+      not address.</p>
+  </div>
+
+  <figure>
+    <div class="figure-frame"><img src="assets/img/report-cnr-figure.png" width="918" height="439" loading="lazy"
+      alt="Bar chart of modeled CNR against remote myocardium for four uptake scenarios (infarct week 1, border zone, infarct week 12, chronic infarct) and two reconstructions, with the Rose limit marked."></div>
+    <figcaption>Figure 2 of the Integrated Final Report. Modeled CNR of [<sup>68</sup>Ga]Ga-FAPI-46 PET against remote
+      myocardium for four uptake scenarios and two reconstructions (model estimates, not measurements).</figcaption>
+  </figure>
+
+  <h2>The documents</h2>
+  <div class="docs">
+    <article class="doc">
+      <span class="tag">Final report</span>
+      <h3>Integrated Final Report</h3>
+      <p class="muted small">8 pages, all four parts in one proposal</p>
+      <a class="btn" href="docs/Integrated_Final_Report.pdf">Open PDF</a>
+    </article>
+    <article class="doc">
+      <span class="tag">Limitations</span>
+      <h3>Part 4: Limitations and SNR/CNR Estimate</h3>
+      <p class="muted small">5 pages, with the model inputs table</p>
+      <a class="btn" href="docs/Part4_Limitations.pdf">Open PDF</a>
+    </article>
+    <article class="doc">
+      <span class="tag">Pitch</span>
+      <h3>Slides and video</h3>
+      <p class="muted small">8 slides, five-minute pitch</p>
+      <a class="btn" href="presentation.html">Go to the presentation</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+</body>
+</html>

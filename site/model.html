@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interactive CNR Model</title>
+<meta name="description" content="Interactive contrast-to-noise model for FAPI-46 cardiac PET, ported from the project's Python script.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="part1.html">Part 1</a>
+    <a href="part2.html">Part 2</a>
+    <a href="part3.html">Part 3</a>
+    <a class="key" href="part4.html">Part 4</a>
+    <a class="key" href="model.html" aria-current="page">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero">
+    <p class="kicker">Interactive model</p>
+    <h1>Could the signal be seen?</h1>
+    <p class="lead">Move the sliders to see how the contrast-to-noise ratio (CNR) of four uptake scenarios changes. The
+    dashed line is the Rose limit: an object needs a CNR of about 5 to be seen reliably.</p>
+  </section>
+  <div class="notice"><p><strong>Model estimate, not a measurement.</strong> This page runs the same formulas as my
+    Python script <code>snr_cnr_model.py</code>. At the default settings it gives the published numbers (week-1
+    infarct: CNR 4.5 per voxel and 8.3 per 5 mL region).</p></div>
+
+  <div class="model-layout">
+    <form id="model-form" class="card" aria-label="Model inputs">
+      <h2>Inputs</h2>
+      <div class="control">
+        <label for="A0_MBq">Injected activity <output id="out-A0_MBq" for="A0_MBq">150 MBq</output></label>
+        <input type="range" id="A0_MBq" name="A0_MBq" min="100" max="200" step="5" value="150">
+        <div class="range-ends"><span>100</span><span>200 MBq</span></div>
+      </div>
+      <div class="control">
+        <label for="t_uptake_min">Uptake time <output id="out-t_uptake_min" for="t_uptake_min">60 min</output></label>
+        <input type="range" id="t_uptake_min" name="t_uptake_min" min="45" max="90" step="1" value="60">
+        <div class="range-ends"><span>45</span><span>90 min</span></div>
+      </div>
+      <div class="control">
+        <label for="T_scan_min">Scan duration <output id="out-T_scan_min" for="T_scan_min">20 min</output></label>
+        <input type="range" id="T_scan_min" name="T_scan_min" min="10" max="30" step="1" value="20">
+        <div class="range-ends"><span>10</span><span>30 min</span></div>
+      </div>
+      <div class="control">
+        <label for="noise_factor">Noise multiplier <output id="out-noise_factor" for="noise_factor">×1.00</output></label>
+        <input type="range" id="noise_factor" name="noise_factor" min="1" max="2" step="0.05" value="1">
+        <div class="range-ends"><span>×1</span><span>×2</span></div>
+      </div>
+      <div class="control">
+        <label for="V_roi_mL">Region volume <output id="out-V_roi_mL" for="V_roi_mL">5 mL</output></label>
+        <input type="range" id="V_roi_mL" name="V_roi_mL" min="2" max="10" step="0.5" value="5">
+        <div class="range-ends"><span>2</span><span>10 mL</span></div>
+      </div>
+      <fieldset>
+        <legend>Image</legend>
+        <label><input type="radio" name="mode" value="nongated" checked> Non-gated (primary dataset)</label>
+        <label><input type="radio" name="mode" value="gated_ED_motioncorrected"> Gated, motion-corrected</label>
+      </fieldset>
+      <button type="button" id="reset" class="theme-btn">Reset to defaults</button>
+    </form>
+
+    <section class="card" aria-labelledby="chart-title">
+      <h2 id="chart-title">CNR against remote heart muscle</h2>
+      <p class="small muted">For the <span id="mode-name">non-gated image</span>. Hover or tab to a bar for its value.</p>
+      <div class="stat-row">
+        <div class="stat"><b id="stat-activity">81.2 MBq</b><span>activity at scan start</span></div>
+        <div class="stat"><b id="stat-cv">35.4 %</b><span>voxel noise (CV)</span></div>
+        <div class="stat"><b id="stat-neff">12.0</b><span>samples per region</span></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch voxel"></i>Per voxel</span>
+        <span><i class="swatch region"></i>Per region</span>
+        <span><i class="swatch rose"></i>Rose limit (CNR 5)</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="cnr-chart" viewBox="0 0 640 360" role="img" aria-label="Bar chart of CNR per voxel and per region for four scenarios, with the Rose limit at 5. The same numbers are in the table below."></svg>
+        <div id="chart-tip" class="tooltip" hidden></div>
+      </div>
+      <h3>The numbers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">SUVmean</th><th scope="col" class="num">Contrast (SUV)</th>
+            <th scope="col" class="num">CNR per voxel</th><th scope="col" class="num">CNR per region</th><th scope="col" class="num">Region ≥ 5?</th></tr></thead>
+          <tbody id="cnr-table-body"></tbody>
+        </table>
+      </div>
+      <noscript><p>This chart needs JavaScript. The default results are in the Part 4 report: CNR 4.5 / 8.3 (week 1),
+        3.2 / 6.3 (border zone), 2.1 / 4.5 (week 12) and 0.3 / 0.7 (chronic infarct), per voxel / per region.</p></noscript>
+    </section>
+  </div>
+
+  <h2>Read this before you draw conclusions</h2>
+  <div class="card asked prose">
+    <ul>
+      <li><strong>Uptake time and injected activity change only the counts (the noise) in this model.</strong> The uptake
+        ratios are the published 60-minute values and do not change with the slider.</li>
+      <li><strong>Region volume changes only the per-region CNR</strong>, not the per-voxel CNR.</li>
+      <li>The noise value is borrowed from a cardiac FDG PET study on another scanner and scaled to this protocol. It
+        could easily be off, which is what the noise multiplier explores. The script checked ×1 to ×2 for the non-gated
+        image; on this page the multiplier is applied to whichever image you select.</li>
+      <li>CNR per region compares two regions of the chosen volume (zone minus remote). No CNR value implies a diagnostic
+        accuracy.</li>
+    </ul>
+  </div>
+
+  <h2>What is fixed in the model</h2>
+  <div class="card prose">
+    <p class="small">Each input in the script is tagged M (measured in a cited paper), A (my assumption) or S (scenario).</p>
+    <ul class="small">
+      <li>Uptake: infarct week 1, border zone, week 12 and chronic TBRmax 4.0, 3.3, 2.7 and 1.7; remote 1.0 (M, Barton et
+        al. 2025). Blood-pool SUV 1.4 (M, Henrar et al. 2026). SUVmean/SUVmax in a zone 0.65 (A).</li>
+      <li>Noise reference: myocardial CV 27.3 % non-gated and 32.1 % gated with motion correction, from 305 MBq FDG,
+        90 min uptake, 24 min scan (M, Schultz et al. 2022). Digital scanner sensitivity gain 1.7 (A).</li>
+      <li>Resolution: scanner 3.6 mm (M), positron blur 2.5 mm (A), filter 4.0 mm (A), giving about 5.9 mm effective;
+        neighbouring voxels correlated, factor 2 (A).</li>
+      <li><sup>68</sup>Ga half-life 67.71 min and positron fraction 0.889 (M); body weight 80 kg (A).</li>
+    </ul>
+    <a class="btn secondary" href="docs/snr_cnr_model.py" download>Download snr_cnr_model.py</a>
+    <p class="small muted" style="margin-top:8px">Python 3, standard library only. Running it writes its result files
+      next to the script.</p>
+  </div>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/model.js?v=2" defer></script>
+<script src="assets/js/model-ui.js?v=2" defer></script>
+</body>
+</html>

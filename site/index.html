@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FAPI PET After MI</title>
+<meta name="description" content="ENGIN 222 course project proposal: quantitative FAPI-46 PET to measure fibroblast activation after a heart attack.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%231f3b63'/%3E%3Ccircle cx='13' cy='13' r='8' fill='%23ea6a28'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fcd25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<script>try{var t=localStorage.getItem("theme");if(t==="sky"||t==="navy"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f3b63"/><circle cx="13" cy="13" r="8" fill="#ea6a28"/><circle cx="13" cy="13" r="4" fill="#fcd25c"/></svg>FAPI PET after a heart attack <span>ENGIN 222 project</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="part1.html">Part 1</a>
+    <a href="part2.html">Part 2</a>
+    <a href="part3.html">Part 3</a>
+    <a class="key" href="part4.html">Part 4</a>
+    <a class="key" href="model.html">Model</a>
+    <a href="presentation.html">Presentation</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-set-theme="sky" aria-label="Light blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Light blue</span></button>
+    <button type="button" data-set-theme="navy" aria-label="Dark blue theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark blue</span></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="page-hero home-hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">ENGIN 222 Molecular Imaging Methods for R&amp;D, course project</p>
+        <h1>Measuring the cells that scar the heart</h1>
+        <p class="lead">A proposal to use quantitative [<sup>68</sup>Ga]Ga-FAPI-46 PET as a candidate pharmacodynamic
+          biomarker of fibroblast activation after a heart attack (myocardial infarction, MI).</p>
+        <p class="proposal-note"><strong>This is a proposal.</strong> No experiment was done for this project. Every
+          number on this site is a published value from the cited papers or an estimate from my own model.</p>
+        <div class="hero-actions">
+          <a class="btn on-dark" href="model.html">Try the model</a>
+          <a class="btn on-dark secondary" href="part4.html">Read the final report</a>
+        </div>
+      </div>
+
+      <figure class="polar">
+        <div class="polar-head">
+          <h2 id="polar-title">How bright the scar is on FAPI PET</h2>
+          <div class="seg-toggle" role="group" aria-label="Time after the heart attack">
+            <button type="button" data-state="w1" aria-pressed="true">Week 1</button>
+            <button type="button" data-state="w12" aria-pressed="false">Week 12</button>
+            <button type="button" data-state="chronic" aria-pressed="false">Chronic</button>
+          </div>
+        </div>
+        <svg class="bullseye" id="bullseye" viewBox="0 0 360 360" role="img" aria-labelledby="polar-title polar-desc">
+          <desc id="polar-desc">Seventeen-segment map of the left ventricle. The infarct segments glow brightest at week 1 and fade by week 12 and in chronic infarcts.</desc>
+        </svg>
+        <div class="polar-read" aria-live="polite">
+          <div><b id="r-inf">4.0</b><span>infarct zone</span></div>
+          <div><b id="r-bz">3.3</b><span>border zone</span></div>
+          <div><b>1.0</b><span>remote muscle</span></div>
+        </div>
+        <div class="colorbar" aria-hidden="true"></div>
+        <div class="colorbar-labels" aria-hidden="true"><span>TBRmax 1.0</span><span>4.0</span></div>
+        <figcaption>Illustration, not patient data. Published TBRmax values (Barton et al., JACC 2025) painted on a typical
+          anterior infarct in the standard 17-segment heart map. Hatched segments: the project documents give no
+          border-zone value for that time point.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>The story in one minute</h2>
+    <div class="prose">
+      <p><strong>The problem.</strong> About 805,000 people in the United States have a heart attack each year, and nearly
+        6.7 million adults live with heart failure. Most patients now survive the heart attack itself. What happens next
+        depends on how the heart heals: each 5 % increase in infarct size raises one-year mortality and heart-failure
+        admission by about 20 %.</p>
+      <p><strong>The cells.</strong> Healing is done by cardiac fibroblasts. After a heart attack they multiply, build the
+        scar and carry a protein called fibroblast activation protein (FAP), which is almost absent from healthy adult
+        heart muscle. Too much and too little activation can both be harmful, and timing matters.</p>
+      <p><strong>The gap.</strong> Drug trials after a heart attack measure the result months later: ejection fraction,
+        scar or extracellular volume. None of them measures whether the fibroblasts are still active in the first weeks.</p>
+      <p><strong>The idea.</strong> A small PET tracer, FAPI-46, binds FAP and makes active fibroblasts visible.
+        Published studies already see this signal. My project adds no new tracer. It adds what is needed to turn a
+        visible signal into a measurable endpoint: a fixed scan protocol, exact definitions of the numbers, validation
+        in rats, and a measured repeatability.</p>
+      <p><strong>Is it measurable?</strong> My contrast-to-noise model says early infarct and border-zone activation should
+        be detectable, week-12 uptake needs averaging over a region, and old (chronic) scars are at the noise floor.
+        You can try it on the <a href="model.html">interactive model</a> page.</p>
+    </div>
+  </section>
+
+  <figure>
+    <div class="figure-frame"><img src="assets/img/report-design-schematic.png" width="896" height="545" loading="lazy"
+      alt="Schematic of the proposed design: the FAPI-46 probe, its FAP target on activated fibroblasts, the PET/CT acquisition, the analysis, the endpoints and the reference standards."></div>
+    <figcaption>Figure 1 of the Integrated Final Report. The proposed design: probe, target, acquisition, analysis,
+      endpoints and reference standards (schematic, not data).</figcaption>
+  </figure>
+
+  <h2>The four parts of the project</h2>
+  <ol class="parts">
+    <li><a href="part1.html"><b>1</b><h3>Background and significance</h3><p>The disease, the biology, the imaging target and the gap.</p></a></li>
+    <li><a href="part2.html"><b>2</b><h3>Design</h3><p>Probe, scan protocol, analysis and expected performance.</p></a></li>
+    <li><a href="part3.html"><b>3</b><h3>Application</h3><p>How the design fills the gaps, its impact and the next steps.</p></a></li>
+    <li><a href="part4.html"><b>4</b><h3>Limitations and pitch</h3><p>Noise, the contrast-to-noise estimate and the final report.</p></a></li>
+  </ol>
+
+  <section class="split">
+    <h2>Key terms</h2>
+    <dl class="terms">
+      <dt>PET</dt><dd>Positron emission tomography: a scan that maps where a small amount of radioactive tracer goes in the body.</dd>
+      <dt>FAP</dt><dd>Fibroblast activation protein, a membrane protein on activated fibroblasts.</dd>
+      <dt>FAPI-46</dt><dd>A small molecule that binds FAP, labelled with gallium-68 (<sup>68</sup>Ga) so PET can see it.</dd>
+      <dt>TBR</dt><dd>Target-to-background ratio: how much brighter a heart region is than the blood pool.</dd>
+      <dt>CNR</dt><dd>Contrast-to-noise ratio: the contrast divided by the image noise. TBR describes the contrast only.</dd>
+      <dt>Rose criterion</dt><dd>An object needs a CNR of about 5 to be seen reliably.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="site-footer"><div>
+  <p><strong>Course project proposal. All numbers are published values or model estimates.</strong></p>
+  <p>Aryan Yaghobi, ENGIN 222 Molecular Imaging Methods for R&amp;D</p>
+</div></footer>
+<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/hero.js?v=3" defer></script>
+</body>
+</html>
